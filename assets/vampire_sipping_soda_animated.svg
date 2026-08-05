@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 400 300">
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#0b0f1a"/>
+      <stop offset="1" stop-color="#15182b"/>
+    </linearGradient>
+    <linearGradient id="canGrad" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#ff6b7a"/>
+      <stop offset="1" stop-color="#c31426"/>
+    </linearGradient>
+    <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+
+  <!-- Fondo -->
+  <rect width="100%" height="100%" fill="url(#bg)" />
+
+  <!-- Mesa -->
+  <rect x="20" y="240" width="360" height="40" rx="6" fill="#2b2b2b" filter="url(#shadow)" />
+
+  <!-- Cuerpo / capa -->
+  <g id="body" transform="translate(0,0)">
+    <path d="M200 50 C150 50 110 130 110 200 L290 200 C290 130 250 50 200 50 Z" fill="#080808" />
+    <path d="M200 50 C200 30 270 30 310 70 L290 90 C270 70 230 50 200 50 Z" fill="#3b0008"/>
+  </g>
+
+  <!-- Cabeza grupo para animación -->
+  <g id="headGroup" transform="translate(0,0)">
+    <!-- Cabeza -->
+    <circle id="head" cx="200" cy="40" r="30" fill="#f6e9e9" />
+    <!-- Cabello -->
+    <path d="M175 30 C185 0 215 0 225 30 Z" fill="#0b0b0c" />
+    <!-- Ojos -->
+    <ellipse cx="190" cy="38" rx="5" ry="6" fill="#b30000">
+      <animate attributeName="rx" values="5;3;5" dur="2.2s" repeatCount="indefinite" />
+    </ellipse>
+    <ellipse cx="210" cy="38" rx="5" ry="6" fill="#b30000">
+      <animate attributeName="rx" values="5;3;5" dur="2.2s" begin="0.2s" repeatCount="indefinite" />
+    </ellipse>
+    <!-- Boca y colmillos -->
+    <path d="M190 52 Q200 58 210 52" stroke="#801414" stroke-width="2" fill="none" />
+    <polygon points="196,54 198,60 200,54" fill="#ffffff" />
+    <polygon points="204,54 206,60 208,54" fill="#ffffff" />
+  </g>
+
+  <!-- Brazo y lata (grupo para animación de sorbo) -->
+  <g id="armCan" transform="translate(0,0)">
+    <!-- Brazo -->
+    <path id="arm" d="M235 90 C255 88 275 110 255 120 L252 116 C262 110 250 98 238 100 Z" fill="#f6e9e9" />
+
+    <!-- Lata -->
+    <g id="can" transform="translate(255,110)">
+      <rect x="-10" y="-24" width="20" height="40" rx="4" fill="url(#canGrad)" />
+      <rect x="-6" y="-34" width="12" height="10" rx="2" fill="#fff" />
+      <!-- Pajilla -->
+      <rect x="0" y="-44" width="3" height="20" rx="1" fill="#fff" transform="rotate(-12 1.5 -34)" />
+    </g>
+  </g>
+
+  <!-- Sombra de la cabeza -->
+  <ellipse cx="200" cy="84" rx="40" ry="8" fill="#000" opacity="0.15" />
+
+  <!-- Pequeño destello en la lata -->
+  <g id="glint" transform="translate(0,0)">
+    <circle cx="268" cy="92" r="3" fill="#fff" opacity="0.9">
+      <animate attributeName="r" values="2;4;2" dur="1.2s" repeatCount="indefinite" />
+      <animate attributeName="opacity" values="0.9;0.3;0.9" dur="1.2s" repeatCount="indefinite" />
+    </circle>
+  </g>
+
+  <!-- Animaciones: cabeza y brazo/can se mueven en ciclo para simular beber -->
+  <animateTransform xlink:href="#headGroup" attributeName="transform" attributeType="XML" type="translate"
+    values="0 0; 0 4; 0 0; 0 -2; 0 0" dur="3.6s" repeatCount="indefinite" />
+
+  <animateTransform xlink:href="#armCan" attributeName="transform" attributeType="XML" type="rotate"
+    values="0 0 0; -10 255 110; 0 255 110" dur="3.6s" repeatCount="indefinite" />
+
+  <!-- Pequeña oscilación de la pajilla -->
+  <animateTransform xlink:href="#can rect" attributeName="transform" attributeType="XML" type="rotate"
+    values="-12 1.5 -34; -2 1.5 -44; -12 1.5 -34" dur="3.6s" repeatCount="indefinite" />
+
+  <!-- Pulso sutil en la lata (compresión al sorber) -->
+  <animate xlink:href="#can rect" attributeName="height" values="40;36;40" dur="3.6s" repeatCount="indefinite" />
+
+  <!-- Texto/ambientación -->
+  <text x="40" y="30" fill="#9aa7ff" font-family="Arial" font-size="12">Noche de café - Vampiro tomando refresco</text>
+
+  <!-- Opcional: pequeña iluminación de neón detrás -->
+  <g opacity="0.12">
+    <ellipse cx="200" cy="35" rx="110" ry="40" fill="#7f1aff" />
+  </g>
+
+</svg>
